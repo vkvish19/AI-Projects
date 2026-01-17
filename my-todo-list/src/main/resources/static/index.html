@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Todo List - Manage your tasks with color-coded urgency levels">
+    <title>My Todo List</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <header role="banner">
+            <h1>📝 My Todo List</h1>
+            <p class="subtitle">Stay organized with color-coded priorities</p>
+        </header>
+
+        <!-- Create Todo Section -->
+        <main id="main-content" role="main">
+        <section id="create-section" class="section" aria-labelledby="create-heading">
+            <h2 id="create-heading">Add New Task</h2>
+            <form id="create-todo-form" aria-label="Create new task form">
+                <div class="form-group">
+                    <label for="title">Title <span class="required" aria-label="required">*</span></label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter task title"
+                        required
+                        maxlength="255"
+                        autocomplete="off"
+                        aria-required="true"
+                        aria-describedby="title-hint">
+                    <span id="title-hint" class="sr-only">Enter a descriptive title for your task</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter task description (optional)"
+                        rows="3"
+                        maxlength="5000"
+                        aria-describedby="desc-hint"></textarea>
+                    <span id="desc-hint" class="sr-only">Optional additional details about the task</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="due-date">Due Date <span class="required" aria-label="required">*</span></label>
+                    <input
+                        type="date"
+                        id="due-date"
+                        name="dueDate"
+                        required
+                        aria-required="true"
+                        aria-describedby="date-hint">
+                    <span id="date-hint" class="sr-only">Select when this task is due</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" aria-label="Add new task">
+                    <span class="btn-icon" aria-hidden="true">➕</span> Add Task
+                </button>
+            </form>
+        </section>
+
+        <!-- Active Todos Section -->
+        <section id="active-section" class="section" aria-labelledby="active-heading">
+            <div class="section-header">
+                <h2 id="active-heading">Active Tasks</h2>
+                <span id="active-count" class="count-badge" aria-label="Number of active tasks">0</span>
+            </div>
+            <div id="active-todos-container" class="todos-container" role="list" aria-live="polite" aria-label="Active tasks list">
+                <!-- Active todos will be rendered here -->
+            </div>
+            <div id="active-empty" class="empty-state hidden">
+                <p>🎉 No active tasks! You're all caught up.</p>
+            </div>
+        </section>
+
+        <!-- Archive Section -->
+        <section id="archive-section" class="section" aria-labelledby="archive-heading">
+            <div class="section-header">
+                <h2 id="archive-heading">Archive</h2>
+                <div class="archive-controls">
+                    <span id="archived-count" class="count-badge" aria-label="Number of archived tasks">0</span>
+                    <button id="toggle-archive" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="archived-todos-container">
+                        <span id="toggle-icon" aria-hidden="true">▼</span> <span id="toggle-text">Show Archive</span>
+                    </button>
+                </div>
+            </div>
+            <div id="archived-todos-container" class="todos-container hidden" role="list" aria-live="polite" aria-label="Archived tasks list">
+                <!-- Archived todos will be rendered here -->
+            </div>
+            <div id="archive-empty" class="empty-state hidden" role="status">
+                <p>No archived tasks yet.</p>
+            </div>
+            <div id="archive-actions" class="archive-actions hidden">
+                <button id="delete-selected-archived" class="btn btn-danger btn-sm" disabled aria-label="Delete selected archived tasks">
+                    <span class="btn-icon" aria-hidden="true">🗑️</span> Delete Selected (<span id="selected-count">0</span>)
+                </button>
+                <button id="clear-all-archived" class="btn btn-danger btn-sm" aria-label="Clear entire archive">
+                    <span class="btn-icon" aria-hidden="true">🗑️</span> Clear All Archive
+                </button>
+            </div>
+        </section>
+
+        <!-- Legend Section -->
+        <section id="legend-section" class="section legend" aria-labelledby="legend-heading">
+            <h3 id="legend-heading">Urgency Levels</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color urgency-green"></span>
+                    <span>Green: 6+ days away</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color urgency-yellow"></span>
+                    <span>Yellow: 2-5 days away</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color urgency-amber"></span>
+                    <span>Amber: 0-1 days away</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color urgency-red"></span>
+                    <span>Red: Overdue</span>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <!-- Toast Container for notifications -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden" role="alert" aria-live="assertive" aria-label="Loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <span class="sr-only">Loading, please wait...</span>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+

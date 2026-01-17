@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="TodoListTestSuite" verbose="1">
+    <test name="ServiceTests">
+        <packages>
+            <package name="io.github.vkvish19.service" />
+        </packages>
+    </test>
+    <test name="ControllerTests">
+        <packages>
+            <package name="io.github.vkvish19.controller" />
+        </packages>
+    </test>
+    <test name="RepositoryTests">
+        <packages>
+            <package name="io.github.vkvish19.repository" />
+        </packages>
+    </test>
+</suite>
+

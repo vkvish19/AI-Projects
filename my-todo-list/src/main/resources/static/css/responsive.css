@@ -1,0 +1,247 @@
+/* Responsive Design Enhancements */
+/* Additional breakpoints and mobile optimizations */
+
+/* Extra Small Devices (phones, less than 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .section {
+        padding: 15px 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+        padding: 10px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .btn {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-sm {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    .todo-item {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .todo-title {
+        font-size: 1rem;
+    }
+
+    .todo-meta {
+        font-size: 0.8rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .toast {
+        min-width: 90%;
+        margin: 0 5%;
+    }
+
+    .legend-items {
+        gap: 10px;
+    }
+}
+
+/* Medium Devices (tablets, 768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        max-width: 720px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .archive-actions {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* Large Devices (desktops, 1025px and up) */
+@media (min-width: 1025px) {
+    .container {
+        max-width: 960px;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .form-group label {
+        min-width: 120px;
+        margin-bottom: 0;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        flex: 1;
+    }
+
+    .todo-actions {
+        flex-direction: row;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Larger tap targets for touch devices */
+    .btn {
+        min-height: 44px;
+        padding: 12px 20px;
+    }
+
+    .todo-checkbox {
+        width: 28px;
+        height: 28px;
+    }
+
+    .archive-checkbox {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Remove hover effects on touch devices */
+    .btn:hover {
+        transform: none;
+    }
+
+    .todo-item:hover {
+        transform: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    header,
+    #create-section,
+    #archive-section,
+    #legend-section,
+    .toast-container,
+    .loading-overlay,
+    .btn,
+    .todo-actions {
+        display: none !important;
+    }
+
+    .section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+
+    .todo-item {
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-primary: #000000;
+        --text-secondary: #333333;
+    }
+
+    .btn {
+        border: 2px solid currentColor;
+    }
+
+    .todo-item {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .spinner {
+        animation: spin 2s linear infinite !important;
+    }
+}
+
+/* Dark Mode Support (if user prefers) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1a1a1a;
+        --card-bg: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --border-color: #444444;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+    }
+
+    .section {
+        background: var(--card-bg);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+        background: #333;
+        color: #fff;
+        border-color: var(--border-color);
+    }
+
+    .empty-state {
+        color: var(--text-secondary);
+    }
+}
+
+/* Landscape Orientation on Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    header {
+        padding: 15px 0;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .section {
+        padding: 15px;
+    }
+}
+
